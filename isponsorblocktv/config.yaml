@@ -3,7 +3,7 @@ name: iSponsorBlockTV
 version: "2.11.0"
 slug: isponsorblocktv
 description: Skip SponsorBlock segments and ads on YouTube TV
-url: "https://github.com/fmurodov/hassio-apps/tree/main/isponsorblocktv"
+url: "https://github.com/fmurodov/hassio-apps/tree/master/isponsorblocktv"
 arch:
   - aarch64
   - amd64
