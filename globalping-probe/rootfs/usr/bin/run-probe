@@ -28,10 +28,22 @@ if ! bashio::fs.file_exists "${UUID_FILE}" || [[ ! -s "${UUID_FILE}" ]]; then
 fi
 export GP_PROBE_UUID="$(cat "${UUID_FILE}")"
 
-# The probe exits to apply self-updates and expects to be restarted
+# The probe exits with 0 to apply self-updates and expects to be restarted.
+# Failures are retried here too, with backoff, because the Supervisor
+# watchdog gives up after a few quick crashes and leaves the app stopped.
+declare -i delay=5 code
 while true; do
+  # A self-update replaces /app, deleting the old working directory
+  cd /app
   bashio::log.info "Starting Globalping probe..."
-  bash /entrypoint.sh
-  bashio::log.warning "Probe exited with code $?, restarting in 5 seconds..."
-  sleep 5
+  code=0
+  bash /entrypoint.sh || code=$?
+  if ((code == 0)); then
+    delay=5
+    bashio::log.info "Probe exited, restarting in ${delay} seconds..."
+  else
+    bashio::log.error "Probe failed with code ${code}, restarting in ${delay} seconds..."
+  fi
+  sleep "${delay}"
+  ((code == 0)) || delay=$((delay < 300 ? delay * 2 : 300))
 done
