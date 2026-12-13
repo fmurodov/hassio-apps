@@ -3,7 +3,7 @@ name: Globalping Probe
 version: "0.55.1"
 slug: globalping-probe
 description: Run a Globalping network probe and contribute to the global measurement network
-url: "https://github.com/fmurodov/hassio-apps/tree/main/globalping-probe"
+url: "https://github.com/fmurodov/hassio-apps/tree/master/globalping-probe"
 arch:
   - aarch64
   - amd64

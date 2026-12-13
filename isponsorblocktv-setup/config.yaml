@@ -3,7 +3,7 @@ name: iSponsorBlockTV Setup
 version: "2.11.0"
 slug: isponsorblocktv_setup
 description: One-time wizard to discover your YouTube TV devices and retrieve their Screen IDs
-url: "https://github.com/fmurodov/hassio-apps/tree/main/isponsorblocktv-setup"
+url: "https://github.com/fmurodov/hassio-apps/tree/master/isponsorblocktv-setup"
 arch:
   - aarch64
   - amd64
